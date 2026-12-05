@@ -607,6 +607,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -632,8 +633,10 @@
 
     .case-actions {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       align-items: center;
-      gap: 12px;
+      gap: 8px 12px;
       margin-left: auto;
     }
 
@@ -641,6 +644,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
       background: transparent;
       border: none;
       font-family: 'JetBrains Mono', monospace;
@@ -1306,12 +1310,12 @@
         cat: 'automation',
         result: { en: '2026', ua: '2026' },
         title: {
-          en: 'SlotBooker Booking Platform',
-          ua: 'Платформа бронювання SlotBooker'
+          en: 'SlotBooker SaaS & Queue Engine',
+          ua: 'SaaS-платформа бронювання SlotBooker'
         },
         desc: {
-          en: 'Modular FastAPI + PostgreSQL + Redis booking system with ISP proxy rotation, real-time queue polling, operator RBAC dashboard, and a Telegram client cabinet.',
-          ua: 'Модульна платформа на FastAPI + PostgreSQL + Redis із ротацією ISP-проксі, моніторингом черг у реальному часі, адмінкою з RBAC та Telegram-кабінетом.'
+          en: 'Full-stack FastAPI + PostgreSQL + Redis booking platform (5 Docker services + Nginx). Built 140–180 ms queue polling with 1:1 ISP proxy isolation, passwordless 1-click messenger auth, 24h session keepalive, clickwrap legal audit log, and an RBAC operator dashboard.',
+          ua: 'Повноцінна SaaS-платформа на FastAPI + PostgreSQL + Redis (5 Docker-сервісів + Nginx). Опитування черг за 140–180 мс з ізоляцією ISP-проксі 1:1, безпарольний вхід у 1 клік, 24h keepalive сесій, аудит-лог згод (IP/UTC) та адмінка з RBAC.'
         },
         review: {
           author: { en: 'Yehor Samoilov • Client', ua: 'Єгор Самойлов • Замовник' },
@@ -1320,7 +1324,9 @@
             ua: '«Этот человек настоящий мастер своего дела, с которым всегда приятно сотрудничать! Каждый проект, за который он брался, был выполнен профессионально, качественно и быстро!»'
           }
         },
-        tags: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'aiogram 3'],
+        tags: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
+        demoUrl: 'https://slotbooker-preview.vercel.app',
+        demoText: 'Live Demo',
         url: 'https://freelancehunt.com/project/razrabotka-veb-platformyi/1665056.html',
         linkText: 'Freelancehunt'
       },
@@ -1329,12 +1335,12 @@
         cat: 'automation',
         result: { en: '2026', ua: '2026' },
         title: {
-          en: 'Ireland RSA Auto-Booker',
-          ua: 'Автобронювання RSA (Ірландія)'
+          en: 'DriveAlert Ireland & RSA Auto-Booker',
+          ua: 'Платформа DriveAlert та RSA-снайпер'
         },
         desc: {
-          en: 'Headless reservation daemon for Irish driving tests. Keeps 2-hour MyGovID sessions alive automatically with TOTP 2FA re-auth and sub-second slot capture.',
-          ua: 'Автономний демон бронювання іспитів у Ірландії. Утримує 2-годинну сесію MyGovID через keepalive + TOTP 2FA та ловить слоти за частки секунди.'
+          en: 'Two-phase booking system for 62 Irish test centres: a 24/7 Playwright + TOTP 2FA daemon (~360 MB RAM) paired with a FastAPI + SQLite WAL web platform. Features WhatsApp/Telegram lead routing, GDPR clickwrap audit logging, and an X-Admin-Key operator panel (10/10 tests, 0px mobile overflow).',
+          ua: 'Двохетапна система для 62 тест-центрів Ірландії: 24/7 демон на Playwright + TOTP 2FA (~360 МБ RAM) та веб-платформа на FastAPI + SQLite WAL. Маршрутизація заявок у WhatsApp/Telegram, GDPR clickwrap-аудит та захищена панель оператора (10/10 автотестів).'
         },
         review: {
           author: { en: 'Yehor Samoilov • Client', ua: 'Єгор Самойлов • Замовник' },
@@ -1343,7 +1349,9 @@
             ua: '«Целиком и полностью доволен работой. Все было сделано быстро и без проблем.»'
           }
         },
-        tags: ['Python 3.12', 'Playwright', 'TOTP 2FA', 'systemd'],
+        tags: ['Python 3.12', 'FastAPI', 'Playwright', 'SQLite WAL', 'GDPR'],
+        demoUrl: 'https://slot-radar-ireland-preview.vercel.app',
+        demoText: 'Live Demo',
         url: 'https://freelancehunt.com/project/rozrobka-bota-skripta-dlya-avtobronyuvannya-slotiv-driving/1659484.html',
         linkText: 'Freelancehunt'
       },
@@ -1544,6 +1552,7 @@
                   </svg>
                 </button>
               ` : ''}
+              ${c.demoUrl ? `<a class="case-link" href="${c.demoUrl}" target="_blank" rel="noopener">${c.demoText || 'Live Demo'} <span class="arrow">&nearr;</span></a>` : ''}
               ${c.url ? `<a class="case-link" href="${c.url}" target="_blank" rel="noopener">${c.linkText} <span class="arrow">&nearr;</span></a>` : ''}
             </div>
           </div>
