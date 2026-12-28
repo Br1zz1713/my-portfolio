@@ -1071,7 +1071,7 @@
             <div class="side-metrics">
               <div class="side-metric-row">
                 <span class="metric-lbl" data-i18n="m_1">Contracts</span>
-                <span class="metric-val">15+</span>
+                <span class="metric-val">18+</span>
               </div>
               <div class="side-metric-row">
                 <span class="metric-lbl" data-i18n="m_2">Client Rating</span>
@@ -1151,7 +1151,7 @@
           </div>
           <div class="stack-card">
             <h3 data-i18n="st_2_t">Backend &amp; Automation</h3>
-            <p>Python 3.12 (FastAPI, aiogram 3, Playwright, curl_cffi), Node.js (Express, reverse proxies), PostgreSQL, Redis, SQLite.</p>
+            <p>Python 3.12 (FastAPI, aiogram 3, Playwright, curl_cffi), Node.js (Express, reverse proxies), PostgreSQL, Redis, SQLite / aiosqlite.</p>
           </div>
           <div class="stack-card">
             <h3 data-i18n="st_3_t">Frontend &amp; SaaS</h3>
@@ -1159,7 +1159,7 @@
           </div>
           <div class="stack-card">
             <h3 data-i18n="st_4_t">Integrations &amp; AI</h3>
-            <p>Telegram Bot API &amp; MTProto (Telethon), XML/JSON e-commerce feeds, Horoshop, Monobank Market, Gemini &amp; Claude APIs.</p>
+            <p>ONNX Runtime (CUDA FP32 / CPU INT8), PyTorch BIO-NER (multilingual-e5-small), rapidfuzz, Telegram Bot API &amp; MTProto, Horoshop / Monobank feeds, Gemini &amp; Claude APIs.</p>
           </div>
         </div>
       </section>
@@ -1418,6 +1418,38 @@
         linkText: 'Freelancehunt'
       },
       {
+        id: 'onnx_ner',
+        cat: 'automation',
+        result: { en: '2026 • 98.4% EM', ua: '2026 • 98.4% EM' },
+        title: {
+          en: 'Local ONNX Promo NER Engine',
+          ua: 'Локальний ONNX NLP/NER рушій'
+        },
+        desc: {
+          en: 'Autonomous multilingual BIO-NER transformer (intfloat/multilingual-e5-small) exported to ONNX FP32/INT8 with a deterministic rapidfuzz entity resolver and $0 LLM API cost. Benchmarked on 426 frozen test posts (7,211 labeled samples): 98.36% Exact Match, 98.57% F1, 23.34 ms CPU INT8 / 7.67 ms GPU latency.',
+          ua: 'Автономний мультиязичний BIO-NER трансформер (intfloat/multilingual-e5-small) в ONNX FP32/INT8 із детермінованим rapidfuzz-резолвером брендів та нульовими витратами на LLM API. На 426 тестових постах (7 211 розмічених): 98.36% Exact Match, 98.57% F1, 23.34 мс CPU INT8 / 7.67 мс GPU.'
+        },
+        tags: ['Python', 'ONNX INT8', 'PyTorch', 'BIO-NER', 'rapidfuzz'],
+        url: 'https://freelancehunt.com/freelancer/berezanskyi09.html',
+        linkText: 'Freelancehunt'
+      },
+      {
+        id: 'kleinanzeigen',
+        cat: 'automation',
+        result: { en: '2026 • 5.0★', ua: '2026 • 5.0★' },
+        title: {
+          en: 'High-Speed Classifieds Monitor Bot',
+          ua: 'Швидкісний монітор-бот оголошень'
+        },
+        desc: {
+          en: 'Async European classifieds scraper in Python replacing Chromium with curl_cffi (HTTP/2 + Chrome 131 TLS impersonation). Features cyclic price-filter CDN cache-bypass, DE ISP proxy rotation with cooldown, aiosqlite (WAL), aiogram 3 alerts, and hardened systemd isolation.',
+          ua: 'Асинхронний парсер європейського маркетплейсу без Chromium на curl_cffi (HTTP/2 + імітація TLS Chrome 131). Динамічний обхід 120с CDN-кешу, ротація DE ISP проксі з cooldown, aiosqlite (WAL), алерти в aiogram 3 та ізоляція через systemd.'
+        },
+        tags: ['Python', 'curl_cffi', 'aiogram 3', 'aiosqlite', 'systemd'],
+        url: 'https://freelancehunt.com/freelancer/berezanskyi09.html',
+        linkText: 'Freelancehunt'
+      },
+      {
         id: 'subwerk',
         cat: 'web',
         result: { en: 'Prototype', ua: 'Прототип' },
@@ -1457,7 +1489,7 @@
         st_4_t: 'Integrations & AI',
         sec_exp: 'Experience & Education',
         exp_1_r: 'Independent Systems & Full-Stack Engineer',
-        exp_1_d: 'End-to-end delivery for Web3, e-commerce, and European booking automation clients. 15+ delivered client contracts.',
+        exp_1_d: 'End-to-end delivery for Web3, e-commerce, and European booking automation clients. 18+ delivered client contracts.',
         exp_2_r: 'Full-Stack & Web Systems Internships',
         exp_2_d: 'ME "Marine Plast Center" and Time Pro. Internal tools, REST API endpoints, database queries, and frontend delivery.',
         exp_3_r: 'Computer Science & Networking Education',
@@ -1490,7 +1522,7 @@
         st_4_t: 'Інтеграції та AI',
         sec_exp: 'Досвід та освіта',
         exp_1_r: 'Незалежний Systems & Full-Stack інженер',
-        exp_1_d: 'Розробка під ключ для Web3, e-commerce та європейських сервісів автоматизації. 15+ закритих угод у Сейфі.',
+        exp_1_d: 'Розробка під ключ для Web3, e-commerce, локального AI/ML та європейських сервісів автоматизації. 18+ закритих угод у Сейфі.',
         exp_2_r: 'Стажування Full-Stack / Web Systems',
         exp_2_d: 'КП "Marine Plast Center" та Time Pro. Внутрішні інструменти, REST API, оптимізація баз даних та фронтенд.',
         exp_3_r: 'Профільна освіта (CS & Мережі)',
