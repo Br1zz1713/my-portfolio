@@ -310,17 +310,6 @@
     }
 
     /* Compact key numbers */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 16px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-      transition: border-color 0.4s var(--ease-soft);
-    }
-
     .metric-val {
       font-family: 'JetBrains Mono', monospace;
       font-size: 15px;
@@ -510,111 +499,163 @@
       border-color: var(--border);
     }
 
-    /* Clean 2-column Case Grid on Desktop */
+    /* Uniform 2-column Bento Case Grid on Desktop + Review Modal */
     .cases-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .case-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      height: 100%;
+      gap: 12px;
       opacity: 0;
       animation: softRise 0.5s var(--ease-out) forwards;
-      transition: transform 0.35s var(--ease-out), border-color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft), box-shadow 0.35s var(--ease-out);
-    }
-
-    .case-card.has-review {
-      cursor: pointer;
+      transition: transform 0.3s var(--ease-out), border-color 0.25s var(--ease-soft), background-color 0.25s var(--ease-soft), box-shadow 0.3s var(--ease-out);
     }
 
     .case-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--border-strong);
       background: var(--surface-hover);
       box-shadow: var(--card-shadow);
     }
 
     .case-card.featured {
-      grid-column: span 2;
+      border-color: var(--border-strong);
+      background: linear-gradient(155deg, var(--surface-hover) 0%, var(--surface) 65%);
+    }
+
+    .case-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 0 auto;
     }
 
     .case-top {
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .case-meta-row {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 8px;
     }
 
     .case-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.012em;
+      line-height: 1.35;
     }
 
     .case-result {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
     .case-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .case-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      transition: border-color 0.3s var(--ease-soft);
+    }
+
+    .stack-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stack-token {
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stack-token:not(:last-child)::after {
+      content: '\00B7';
+      margin-left: 6px;
+      color: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .case-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .case-links-group {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      transition: border-color 0.4s var(--ease-soft);
+      margin-left: auto;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
+    .review-toggle {
+      display: inline-flex;
+      align-items: center;
       gap: 5px;
-    }
-
-    .tag {
+      white-space: nowrap;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--text-secondary);
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 5px;
-      transition: border-color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft);
+      cursor: pointer;
+      padding: 3px 8px;
+      transition: color 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft), background-color 0.2s var(--ease-soft);
+    }
+
+    .review-toggle:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
 
     .case-link {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       text-decoration: none;
       border-bottom: 1px solid transparent;
       padding-bottom: 1px;
-      transition: color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+      transition: color 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
     }
 
     .case-link:hover {
@@ -624,86 +665,85 @@
 
     .case-link .arrow {
       display: inline-block;
-      transition: transform 0.3s var(--ease-out);
+      transition: transform 0.25s var(--ease-out);
     }
 
     .case-link:hover .arrow {
       transform: translate(2px, -2px);
     }
 
-    .case-actions {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    /* Client Review Modal */
+    .review-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(8, 9, 12, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
       align-items: center;
-      gap: 8px 12px;
-      margin-left: auto;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-soft);
     }
 
-    .review-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      background: transparent;
-      border: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 0;
-      transition: color 0.25s var(--ease-soft);
+    .review-modal.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .case-card:hover .review-toggle,
-    .case-card.open .review-toggle {
+    .review-modal-card {
+      width: min(520px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--card-shadow);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .review-modal.open .review-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .review-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-modal-title {
+      font-size: 15px;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
-    .review-toggle svg {
-      transition: transform 0.38s var(--ease-out);
-    }
-
-    .case-card.open .review-toggle svg {
-      transform: rotate(180deg);
-    }
-
-    .case-review-collapse {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.42s var(--ease-out);
-    }
-
-    .case-card.open .case-review-collapse {
-      grid-template-rows: 1fr;
-    }
-
-    .case-review-inner {
-      overflow: hidden;
-    }
-
-    .case-review-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-left: 2px solid var(--border-strong);
+    .review-modal-close {
       background: var(--tag-bg);
-      border-radius: 0 8px 8px 0;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.35s var(--ease-out) 0.05s, transform 0.38s var(--ease-out) 0.05s;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 3px 9px;
+      cursor: pointer;
     }
 
-    .case-card.open .case-review-box {
-      opacity: 1;
-      transform: translateY(0);
+    .review-modal-close:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
 
     .review-quote {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
       font-style: italic;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .review-author {
@@ -1017,9 +1057,6 @@
       .exp-accordion-trigger .exp-date {
         grid-column: span 2;
       }
-      .case-card.featured {
-        grid-column: span 1;
-      }
     }
 
     @media (max-width: 480px) {
@@ -1173,7 +1210,7 @@
             <div class="exp-date">2023 - Present</div>
             <div>
               <div class="exp-role" data-i18n="exp_1_r">Independent Systems &amp; Full-Stack Engineer</div>
-              <div class="exp-desc" data-i18n="exp_1_d">End-to-end delivery for Web3, e-commerce, and European booking automation clients. 15+ closed Safe milestones.</div>
+              <div class="exp-desc" data-i18n="exp_1_d">End-to-end delivery for Web3, e-commerce, and European booking automation clients. 18+ delivered client contracts.</div>
             </div>
           </div>
           <div class="exp-item">
@@ -1248,6 +1285,18 @@
     </main>
   </div>
 
+  <!-- Client Review Modal -->
+  <div class="review-modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" aria-hidden="true">
+    <div class="review-modal-card">
+      <div class="review-modal-head">
+        <div class="review-modal-title" id="reviewModalTitle"></div>
+        <button class="review-modal-close" id="reviewModalClose" type="button" aria-label="Close">ESC</button>
+      </div>
+      <p class="review-quote" id="reviewModalQuote"></p>
+      <div class="review-author" id="reviewModalAuthor"></div>
+    </div>
+  </div>
+
   <!-- Photo Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <img src="images/yevhen-pro-studio.jpg" alt="Yevhen Berezanskyi" />
@@ -1262,7 +1311,7 @@
         id: 'arbitrum',
         cat: 'web3',
         featured: true,
-        result: { en: '2026', ua: '2026' },
+        result: { en: '2026 · Rust + Solidity', ua: '2026 · Rust + Solidity' },
         title: {
           en: 'Arbitrum DEX Arbitrage Engine & Solidity Guard',
           ua: 'Арбітражний двигун Arbitrum DEX та Solidity Guard'
@@ -1285,7 +1334,7 @@
       {
         id: 'ton',
         cat: 'web3',
-        result: { en: '2026', ua: '2026' },
+        result: { en: '2026 · 200 tx/batch', ua: '2026 · 200 tx/batch' },
         title: {
           en: 'TON DeFi Jetton & Ston.fi v2',
           ua: 'TON DeFi Jetton та Ston.fi v2'
@@ -1298,7 +1347,7 @@
           author: { en: 'Mykhailo Yanchyk • Client', ua: 'Михайло Янчик • Замовник' },
           text: {
             en: '“Delivered strictly per spec (Anti-Whale, Time-Lock, Burn contract). When mainnet explorer filter nuances appeared, Yevhen immediately found the root cause, performed a clean redeploy free of charge, and brought the project to an ideal result.”',
-            ua: '«Задоволений! Євген — справжній професіонал у розробці смарт-контрактів на TON. Робота виконана суворо за ТЗ (Anti-Whale, Time-Lock, Burn-контракт). Коли в Mainnet виникли нюанси з фільтрами оглядача, миттєво знайшов першопричину, безкоштовно зробив чистий повторний деплой та довів проєкт до ідеального результату.»'
+            ua: '«Задоволений! Євген - справжній професіонал у розробці смарт-контрактів на TON. Робота виконана суворо за ТЗ (Anti-Whale, Time-Lock, Burn-контракт). Коли в Mainnet виникли нюанси з фільтрами оглядача, миттєво знайшов першопричину, безкоштовно зробив чистий повторний деплой та довів проєкт до ідеального результату.»'
           }
         },
         tags: ['Tact 1.6', 'TON', 'Ston.fi v2', 'TypeScript'],
@@ -1308,7 +1357,7 @@
       {
         id: 'econsul',
         cat: 'automation',
-        result: { en: '2026', ua: '2026' },
+        result: { en: '2026 · 140ms polling', ua: '2026 · 140 мс пулінг' },
         title: {
           en: 'SlotBooker SaaS & Queue Engine',
           ua: 'SaaS-платформа бронювання SlotBooker'
@@ -1333,7 +1382,7 @@
       {
         id: 'rsa',
         cat: 'automation',
-        result: { en: '2026', ua: '2026' },
+        result: { en: '2026 · 62 centres', ua: '2026 · 62 центри' },
         title: {
           en: 'DriveAlert Ireland & RSA Auto-Booker',
           ua: 'Платформа DriveAlert та RSA-снайпер'
@@ -1397,7 +1446,7 @@
       {
         id: 'partslink',
         cat: 'automation',
-        result: { en: '2025', ua: '2025' },
+        result: { en: '2025 · Multi-Operator', ua: '2025 · Multi-Operator' },
         title: {
           en: 'Partslink24 Session Proxy',
           ua: 'Реверс-проксі Partslink24'
@@ -1551,56 +1600,85 @@
       document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
     }
 
+    const reviewModal = document.getElementById('reviewModal');
+    const reviewModalTitle = document.getElementById('reviewModalTitle');
+    const reviewModalQuote = document.getElementById('reviewModalQuote');
+    const reviewModalAuthor = document.getElementById('reviewModalAuthor');
+    const reviewModalClose = document.getElementById('reviewModalClose');
+    let lastReviewTrigger = null;
+
+    function openReviewModal(c, triggerEl) {
+      if (!c || !c.review) return;
+      lastReviewTrigger = triggerEl || document.activeElement;
+      reviewModalTitle.textContent = c.title[currentLang];
+      reviewModalQuote.textContent = c.review.text[currentLang];
+      reviewModalAuthor.textContent = c.review.author[currentLang];
+      reviewModal.classList.add('open');
+      reviewModal.setAttribute('aria-hidden', 'false');
+      reviewModalClose.focus();
+    }
+
+    function closeReviewModal() {
+      reviewModal.classList.remove('open');
+      reviewModal.setAttribute('aria-hidden', 'true');
+      if (lastReviewTrigger && typeof lastReviewTrigger.focus === 'function') {
+        lastReviewTrigger.focus();
+      }
+      lastReviewTrigger = null;
+    }
+
+    reviewModalClose.addEventListener('click', closeReviewModal);
+    reviewModal.addEventListener('click', (e) => {
+      if (e.target === reviewModal) closeReviewModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && reviewModal.classList.contains('open')) closeReviewModal();
+    });
+
     function renderCases() {
       const grid = document.getElementById('casesGrid');
       grid.innerHTML = '';
       const visible = CASES.filter(c => currentFilter === 'all' || c.cat === currentFilter);
-      const reviewLabel = currentLang === 'en' ? 'Client review' : 'Відгук';
+      const reviewLabel = currentLang === 'en' ? 'Review' : 'Відгук';
       visible.forEach((c, idx) => {
         const card = document.createElement('article');
-        card.className = `case-card${c.featured && currentFilter === 'all' ? ' featured' : ''}${c.review ? ' has-review' : ''}`;
-        card.style.animationDelay = `${idx * 45}ms`;
-        card.innerHTML = `
-          <div>
-            <div class="case-top">
-              <h3 class="case-title">${c.title[currentLang]}</h3>
-              <span class="case-result">${c.result[currentLang]}</span>
-            </div>
-            <p class="case-desc">${c.desc[currentLang]}</p>
-            ${c.review ? `
-              <div class="case-review-collapse">
-                <div class="case-review-inner">
-                  <div class="case-review-box">
-                    <p class="review-quote">${c.review.text[currentLang]}</p>
-                    <div class="review-author">${c.review.author[currentLang]}</div>
-                  </div>
-                </div>
+        const isFeat = Boolean(c.featured && currentFilter === 'all');
+        card.className = `case-card${isFeat ? ' featured' : ''}${c.review ? ' has-review' : ''}`;
+        card.style.animationDelay = `${idx * 35}ms`;
+        const hasLinks = Boolean(c.demoUrl || c.url);
+        const hasActions = Boolean(c.review || hasLinks);
+        const stackHtml = c.tags
+          .map(t => `<span class="stack-token">${t}</span>`)
+          .join('');
+        const actionsHtml = hasActions ? `
+          <div class="case-actions">
+            ${c.review ? `<button class="review-toggle" type="button">${reviewLabel}</button>` : ''}
+            ${hasLinks ? `
+              <div class="case-links-group">
+                ${c.demoUrl ? `<a class="case-link" href="${c.demoUrl}" target="_blank" rel="noopener">${c.demoText || 'Live Demo'} <span class="arrow">&nearr;</span></a>` : ''}
+                ${c.url ? `<a class="case-link" href="${c.url}" target="_blank" rel="noopener">${c.linkText} <span class="arrow">&nearr;</span></a>` : ''}
               </div>
             ` : ''}
           </div>
-          <div class="case-bottom">
-            <div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-            <div class="case-actions">
-              ${c.review ? `
-                <button class="review-toggle" type="button" aria-expanded="false">
-                  <span>${reviewLabel}</span>
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              ` : ''}
-              ${c.demoUrl ? `<a class="case-link" href="${c.demoUrl}" target="_blank" rel="noopener">${c.demoText || 'Live Demo'} <span class="arrow">&nearr;</span></a>` : ''}
-              ${c.url ? `<a class="case-link" href="${c.url}" target="_blank" rel="noopener">${c.linkText} <span class="arrow">&nearr;</span></a>` : ''}
+        ` : '';
+        card.innerHTML = `
+          <div class="case-body">
+            <div class="case-top">
+              <div class="case-meta-row">
+                <span class="case-result">${c.result[currentLang]}</span>
+              </div>
+              <h3 class="case-title">${c.title[currentLang]}</h3>
             </div>
+            <p class="case-desc">${c.desc[currentLang]}</p>
+          </div>
+          <div class="case-bottom">
+            <div class="stack-line">${stackHtml}</div>
+            ${actionsHtml}
           </div>
         `;
         if (c.review) {
-          card.addEventListener('click', (e) => {
-            if (e.target.closest('a')) return;
-            const isOpen = card.classList.toggle('open');
-            const btn = card.querySelector('.review-toggle');
-            if (btn) btn.setAttribute('aria-expanded', String(isOpen));
-          });
+          const btn = card.querySelector('.review-toggle');
+          if (btn) btn.addEventListener('click', () => openReviewModal(c, btn));
         }
         grid.appendChild(card);
       });
@@ -1608,6 +1686,7 @@
 
     function applyLang() {
       const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang === 'ua' ? 'uk' : 'en';
       document.title = dict.name;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
